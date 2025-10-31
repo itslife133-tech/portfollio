@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Software Developer Portfolio</title>
+       <!-- bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <!-- animation -->
+     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        /* Base Styling - BLACK & YELLOW THEME */
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #000000; /* Black Background */
+            color: #f1f1f1;
+            overflow-x: hidden;
+        }
+
+        /* Dynamic Yellow Highlight Color */
+        :root {
+            --main-yellow: #FFD700; /* Vibrant Yellow */
+            --hover-yellow: #FFEE58; /* Lighter Yellow for Hover */
+        }
+
+        /* Header & Navigation - Dynamic on Scroll */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            padding: 15px 0;
+            z-index: 1000;
+            transition: background-color 0.3s ease;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin: 0 15px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #f1f1f1;
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: var(--main-yellow);
+        }
+
+        /* Hero Section with Dynamic Text */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(to bottom, #000000, #1a1a1a),url(/hero.avif);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            color: var(--main-yellow); /* Yellow Headline */
+        }
+
+        .dynamic-text {
+            font-size: 2rem;
+            font-weight: 700;
+            color: transparent;
+            -webkit-text-stroke: 1px var(--main-yellow);
+            animation: fadeText 6s infinite;
+        }
+
+        @keyframes fadeText {
+            0%, 100% { opacity: 0; }
+            50% { opacity: 1; }
+        }
+
+        /* About Section */
+        .about {
+            padding: 100px 20px;
+            margin: 30px;
+            text-align: center;
+            background-color: #0a0a0a;
+            display: flex;
+            flex-direction: row;
+width: 100%;
+        }
+        .div1{
+width: 40%;
+margin: 20px;
+border: 10px solid yellow  ;
+
+        }
+        .div1 img{
+width: 100%;
+
+        }
+        .div2{
+width: 40%;
+display: flex ;
+flex-direction: column;
+align-items: center;
+
+        }
+
+        .about h2 {
+            color: var(--main-yellow);
+            font-size: 2.5rem;
+        }
+
+        /* Skills Section with Animated Bars */
+        .skills {
+            padding: 100px 20px;
+            background-color: #000;
+        }
+
+        .skill-bar {
+            background-color: #333;
+            border-radius: 20px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .skill-level {
+            height: 20px;
+            width: 0;
+            background-color: var(--main-yellow);
+            border-radius: 20px;
+            text-align: right;
+            padding-right: 10px;
+            color: #000;
+            font-weight: bold;
+            line-height: 20px;
+            transition: width 2s ease;
+        }
+
+        /* Projects Section with Hover Effects */
+        .projects h2{
+font-size: xx-large;
+text-align: center ;
+
+        }
+        .project{
+            padding: 100px 20px;
+            background-color: #0a0a0a;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .project-card {
+            background-color: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 10px;
+            padding: 20px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(255, 215, 0, 0.3);
+            border-color: var(--main-yellow);
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 100px 20px;
+            text-align: center;
+            background-color: #000;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            background-color: transparent;
+            color: var(--main-yellow);
+            border: 2px solid var(--main-yellow);
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            background-color: var(--main-yellow);
+            color: #000;
+        }
+
+        /* Footer */
+        footer {
+            padding: 20px;
+            text-align: center;
+            background-color: #0a0a0a;
+            color: #f1f1f1;
+            border-top: 1px solid var(--main-yellow);
+        }
+       
+    </style>
+</head>
+<body>
+
+    <header id="header">
+        <nav>
+            <div class="logo">MS-<span style="color: #FFD700;">maham saeed</span></div>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <h1 class=""> Hey i am Software Developer</h1>
+        <p class="dynamic-text">Building Digital Experiences</p>
+    </section>
+
+    <section id="about" class="about row ">
+        <div class="div1 col-6"><img src="/photo-1617886465051-84629398f34f.avif" class="image-fluid" alt=""></div>
+        <div class="div2 col-6"><h2>About Me</h2>
+        <p class="lead">Lorem ipsum dolor sit amet consectetur adipisicing elit. Dolore repellendus earum voluptatem nihil dignissimos animi omnis! Culpa illo, distinctio qui quae nostrum amet quisquam aspernatur exercitationem ab nesciunt praesentium fugiat blanditiis beatae accusantium dolorum et commodi inventore. Nemo eaque numquam, repellat recusandae totam iure eius aperiam sit, at vitae tempore.</p></div>
+    </section>
+
+    <section id="skills" class="skills">
+        <h2>Skills</h2>
+        <div class="skill">
+            <p>HTML/CSS</p>
+            <div class="skill-bar">
+                <div class="skill-level" data-level="90%">90%</div>
+            </div>
+        </div>
+        <div class="skill">
+            <p>JavaScript</p>
+            <div class="skill-bar">
+                <div class="skill-level" data-level="85%">85%</div>
+            </div>
+        </div>
+        <div class="skill">
+            <p>Python</p>
+            <div class="skill-bar">
+                <div class="skill-level" data-level="80%">80%</div>
+            </div>
+        </div>
+        <!-- Add more skills as needed -->
+    </section>
+
+    <section id="projects" class="projects">
+        <h2>Projects</h2>
+       <div class="project">
+         <div class="project-card">
+            <h3>Project 1</h3>
+            <p>ELITE PAINTING .</p>
+            <DIV class="">
+             <img src="/Capture 1.PNG" class="img-fluid" alt="">
+<button class="btn btn-warning form-control"><a href="https://elitepaint.vercel.app/">visit</a></button>
+            </DIV>
+        </div>
+        <div class="project-card">
+            <h3>Project 2</h3>
+            <p> MS UNIFORM.</p>
+               <img src="/Capture 3.PNG" class="img-fluid" alt="">
+               <button class="btn btn-warning form-control"><a href="https://elitepaint.vercel.app/">visit</a></button>
+        </div>
+         <div class="project-card">
+            <h3>Project 2</h3>
+            <p>KFC KARACHI.</p>
+               <img src="/Capture.PNG" class="img-fluid" alt="">
+               <button class="btn btn-warning form-control"><a href="https://elitepaint.vercel.app/">visit</a></button>
+        </div>
+       </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <h2>ABOUT</h2>
+        <a href="mailto:your.email@example.com" class="btn">Contact Me</a>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 maham saeed. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // JavaScript for dynamic behavior
+        // Animate skill bars on scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const skillLevels = document.querySelectorAll('.skill-level');
+            skillLevels.forEach(level => {
+                const width = level.getAttribute('data-level');
+                level.style.width = width;
+            });
+        });
+
+        // Change header background on scroll
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.style.backgroundColor = '#000';
+            } else {
+                header.style.backgroundColor = 'rgba(0, 0, 0, 0.9)';
+            }
+        });
+    </script>
+
+</body>
+</html>
